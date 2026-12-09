@@ -20,7 +20,7 @@ export default function Navbar({
   searchTerm = "",
   setSearchTerm = () => { },
   showSearch = true,
-  onOpen = ()=> { },
+  onOpen = () => { },
 }) {
 
   // SEARCH STATE
@@ -44,40 +44,40 @@ export default function Navbar({
 
   // Cart count
   const [cartCount, setCartCount] =
-  useState(0);
+    useState(0);
   useEffect(() => {
 
-  const updateCartCount = () => {
+    const updateCartCount = () => {
 
-    const cart =
-      JSON.parse(
-        localStorage.getItem("cart")
-      ) || [];
+      const cart =
+        JSON.parse(
+          localStorage.getItem("cart")
+        ) || [];
 
-    const totalItems = cart.reduce(
-      (sum, item) =>
-        sum + item.quantity,
-      0
-    );
+      const totalItems = cart.reduce(
+        (sum, item) =>
+          sum + item.quantity,
+        0
+      );
 
-    setCartCount(totalItems);
+      setCartCount(totalItems);
 
-  };
+    };
 
-  updateCartCount();
+    updateCartCount();
 
-  window.addEventListener(
-    "cartUpdated",
-    updateCartCount
-  );
-
-  return () =>
-    window.removeEventListener(
+    window.addEventListener(
       "cartUpdated",
       updateCartCount
     );
 
-}, []);
+    return () =>
+      window.removeEventListener(
+        "cartUpdated",
+        updateCartCount
+      );
+
+  }, []);
 
   // TYPEWRITER EFFECT
   useEffect(() => {
@@ -198,8 +198,8 @@ export default function Navbar({
             </div>
 
             {/* CART BUTTON */}
-            <button   onClick={onOpen} className="relative w-11 h-11 rounded-full border border-gray-200 bg-gray-50 flex items-center justify-center active:scale-95 transition">
-            
+            <button onClick={onOpen} className="relative w-11 h-11 rounded-full border border-gray-200 bg-gray-50 flex items-center justify-center active:scale-95 transition">
+
               <ShoppingCart
                 size={20}
                 className="text-gray-800"
