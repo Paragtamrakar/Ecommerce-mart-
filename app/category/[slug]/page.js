@@ -158,7 +158,7 @@ export default function CategoryPage({ params }) {
       </div>
 
       {/* ── CATEGORY CHIPS: bina Home gaye doosri category pe jao ───── */}
-      <div className="-mx-4 px-4 mt-3 flex gap-2 overflow-x-auto  ">
+      <div className="-mx-4 px-4 mt-3 flex gap-2  overflow-x-auto  scrollbar-hide">
         {CATEGORIES.map((c) => {
           const active = c.slug === slug;
           return (
