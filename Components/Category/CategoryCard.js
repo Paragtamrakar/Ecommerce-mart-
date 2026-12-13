@@ -20,7 +20,7 @@ export default function CategoryCard({ category, isActive = false, loading = fal
       <div
         className={`
           w-14 h-14 rounded-full flex items-center justify-center
-          border transition-all duration-[140ms] ease-out
+          border transition-all duration-[140ms] ease-out 
           group-active:scale-[0.93]
           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20
           ${isActive
