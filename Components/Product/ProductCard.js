@@ -27,7 +27,7 @@ export default function ProductCard({ product }) {
 
   const imageSrc =
     !imgError && product.images?.[0] ? product.images[0] : PLACEHOLDER;
-    
+
 
   const handleAddToCart = () => {
     console.log("1) ADD clicked:", { id: product.id, name: product.name, variantId: variant.id });
@@ -45,7 +45,7 @@ export default function ProductCard({ product }) {
                   transition-shadow duration-200 hover:shadow-[0_4px_16px_rgba(0,0,0,0.08)]
                   ${isOutOfStock ? "opacity-60" : ""}`}
     >
-      <div className="relative w-full h-40 bg-[#F2F1EE] overflow-hidden flex-shrink-0">
+      <div className="relative w-full aspect-square bg-white overflow-hidden flex-shrink-0">
         {showPercentBadge && !isOutOfStock && (
           <span className="absolute top-2 left-2 z-10 bg-[#329537] text-white text-[10px] font-bold px-1.5 py-0.5 rounded-md">
             {discount}% OFF
@@ -53,13 +53,13 @@ export default function ProductCard({ product }) {
         )}
 
         {/* pb-11: button ke liye jagah, product nahi dhakega */}
-        <div className="absolute inset-0 px-3 pt-3 pb-11">
+        <div className="absolute inset-0">
           <Image
             src={imageSrc}
             alt={product.name || "Product image"}
             fill
             sizes="(max-width: 768px) 50vw, 25vw"
-            className="object-contain p-2 transition-transform duration-300 group-hover:scale-[1.03]"
+            className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
             onError={() => setImgError(true)}
           />
         </div>
